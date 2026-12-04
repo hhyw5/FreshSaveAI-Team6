@@ -25,7 +25,7 @@ management dashboard directly in your browser.
 The prototype uses synthetic data and a browser-side
 model. No Python server or installation is required.
 
-[View HTML Source Code](./index.html)
+[Download HTML Source Code](https://github.com/hhyw5/FreshSaveAI-Team6/raw/refs/heads/main/index.html)
 
 ## Repository contents
 
