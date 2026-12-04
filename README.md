@@ -1,7 +1,71 @@
-# Required synthetic inputs
+# FreshSave AI
 
-Place the original v5-generated `product.csv` and `transaction_data.csv` here. These files and the v5 generator were not included in the supplied materials. Do not substitute original Dunnhumby reference files.
+**Smarter inventory. Less waste.**
 
-The main notebook expects these transaction columns: `DAY`, `PRODUCT_ID`, `QUANTITY`, `SALES_VALUE`, `RETAIL_DISC`; and product columns: `PRODUCT_ID`, `DEPARTMENT`, `COMMODITY_DESC`, `SUB_COMMODITY_DESC`, `product_id`, `category`, `regular_price`, `shelf_life_days`. The final supplemental cell may have additional legacy assumptions; review it before running.
+FreshSave AI is an academic decision-support prototype for grocery store managers. It forecasts next-day recorded unit sales for perishable products and supports replenishment and end-of-day markdown decisions. The goal is to reduce food waste while balancing profitability and product availability.
 
-Confirm provenance, attribution and redistribution permissions before committing any data. The demo HTML also contains embedded sales histories, source product IDs and model information and requires the same review.
+## Demo
+
+Open [`docs/index.html`](docs/index.html) locally in a web browser. The demo contains embedded data and a browser-side model; no Python server is required. It is a synthetic store replay, not a live point-of-sale integration, and no real orders are submitted.
+
+After enabling GitHub Pages from `main` / `/docs`, add the public demo URL here.
+
+## Repository contents
+
+| Path | Description |
+| --- | --- |
+| `notebooks/01_random_forest_guardrails.ipynb` | Forecasting, policy simulation and demand anomaly detection |
+| `notebooks/02_stress_tests.ipynb` | Routine, demand spike, persistent decline and recorded-purchase outage scenarios |
+| `docs/index.html` | Interactive offline dashboard |
+| `inputs/` | Location for the required synthetic CSVs (not included) |
+| `archive/random_forest_v6.ipynb` | Earlier development snapshot; stored outputs include errors; not the recommended model |
+| `requirements.txt` | Suggested Python dependencies (not version-locked or verified) |
+
+## Data and methodology
+
+The supplied notebooks use a 365-day synthetic dataset with 25 perishable SKUs across produce, dairy, meat and bakery, created by a separate v5 generator. The forecast target is recorded units sold, not latent customer demand. Lag and rolling features use prior days only. Days 1–28 provide warmup history, 29–255 are training, 256–310 are validation, and 311–365 are held out for final testing (1,375 SKU-days). The selected model is refit using days 29–310 before test scoring.
+
+## Evaluation
+
+These are stored outputs from the supplied guardrail notebook, not independently rerun results.
+
+| Forecast metric | 3-day moving average | Random Forest |
+| --- | ---: | ---: |
+| Test WAPE (lower is better) | 54.277% | 47.749% |
+| MAE (units / SKU-day) | 11.463 | 10.084 |
+| R² | 0.343 | 0.478 |
+
+WAPE improves by approximately 6.53 percentage points. A separate 55-day hypothetical inventory simulation with a 50% closing markdown and fixed ordering multiplier of 1.0 reports:
+
+| Simulated metric | 3-day moving average | Random Forest |
+| --- | ---: | ---: |
+| Profit after waste | $22,364.15 | $26,813.83 |
+| Waste rate | 7.6% | 6.1% |
+| Unmet demand (units) | 5,664 | 4,320 |
+
+A more aggressive validation-tuned RF multiplier of 0.65 yields $27,423.00 profit and 2.9% waste, but 12,710 units of unmet demand. This is a trade-off, not an unqualified improvement. These figures are simulated, depend on assumed markdown response and supply conditions, and do not demonstrate real-world causal effects. Dashboard performance figures may use a different replay configuration; do not conflate them with the notebook figures.
+
+### Stress tests and guardrails
+
+The stress notebook tests a 2.5× purchase spike, a persistent 50% purchase drop and a seven-day recorded-purchase outage. An outage is not equivalent to a supplier-delivery outage. The main notebook compares the previous three days of purchases to the preceding seven days, flags changes of at least 30%, and proposes manager review. The threshold is provisional and does not establish improved operational outcomes. Sudden shifts, intermittent sales, data quality and unverified shelf lives remain limitations. The markdown is a simulated policy, not a learned optimal price. Not for real food-safety or autonomous ordering decisions.
+
+## Run locally
+
+1. Obtain the exact v5-generated `product.csv` and `transaction_data.csv` from the team, subject to redistribution permission. Place both files in `inputs/` in the repository root. The v5 generator is not included.
+2. From the repository root, install dependencies and start Jupyter:
+
+   ```bash
+   python -m pip install -r requirements.txt
+   jupyter lab
+   ```
+
+3. Open the notebooks. Their relative `inputs/` paths assume the working directory contains that folder. If the Jupyter kernel starts in `notebooks/`, change the working directory to the repo root first (e.g., `%cd ..` in a temporary cell) or use Colab and upload both synthetic CSVs when prompted.
+4. Run the main notebook, then the independent stress notebook. They produce CSV summaries and ZIP files. A fresh end-to-end run is still required.
+
+## Team and academic context
+
+BUS 517 group project. Add the approved names, GitHub profiles, and actual contributions of each team member here. Add the final model card and presentation after group approval.
+
+## Publication status
+
+**Review draft — do not make public until the team completes the release checklist.** See [PUBLICATION_CHECKLIST.md](PUBLICATION_CHECKLIST.md). No license is granted by this draft; choose a license only after confirming ownership and third-party data permissions.
