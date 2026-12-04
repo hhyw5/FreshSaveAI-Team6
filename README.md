@@ -1,5 +1,5 @@
 # FreshSave AI
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Launch%20FreshSave%20AI-238636?style=for-the-badge)(https://hhyw5.github.io/FreshSaveAI-Team6/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Launch%20FreshSave%20AI-238636?style=for-the-badge)https://hhyw5.github.io/FreshSaveAI-Team6/
 
 **Smarter inventory. Less waste.**
 
