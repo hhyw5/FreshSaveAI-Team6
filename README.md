@@ -31,13 +31,65 @@ model. No Python server or installation is required.
 
 | File | Description |
 | --- | --- |
+| [00_synthetic_data_generator.ipynb](./00_synthetic_data_generator.ipynb) | Historically anchored synthetic data generation, inventory simulation, and data validation |
 | [01_random_forest_guardrails.ipynb](./01_random_forest_guardrails.ipynb) | Final Random Forest model, inventory simulation, and demand anomaly guardrails |
-| [02_pre_guardrail_stress_tests.ipynb](./02_pre_guardrail_stress_tests.ipynb.ipynb) | Model robustness evaluation and failure identification before guardrails |
-| [03_post_guardrail_stress_tests.ipynb](./03_post_guardrail_stress_tests.ipynb.ipynb) | Guardrail effectiveness, anomaly detection, false alarms, and detection latency |
+| [02_pre_guardrail_stress_tests.ipynb](./02_pre_guardrail_stress_tests.ipynb) | Model robustness evaluation and failure identification before guardrails |
+| [03_post_guardrail_stress_tests.ipynb](./03_post_guardrail_stress_tests.ipynb) | Guardrail effectiveness, anomaly detection, false alarms, and detection latency |
 | [random_forest_v6.ipynb](./random_forest_v6.ipynb) | Original Random Forest development notebook |
 | [index.html](./index.html) | Self-contained interactive FreshSave AI prototype |
 | [requirements.txt](./requirements.txt) | Python dependencies |
 | [PUBLICATION_CHECKLIST.md](./PUBLICATION_CHECKLIST.md) | Project publication and validation checklist |
+
+## Synthetic Data Generation
+
+FreshSave AI uses a historically anchored synthetic
+grocery retail dataset derived from Dunnhumby
+reference transaction and product data.
+
+The v5 generator creates a simulated grocery store
+environment while preserving historical daily
+purchase patterns.
+
+### Dataset Design
+
+- 365 consecutive days of simulated operations
+- 25 perishable products
+- 10 produce, 6 dairy, 5 meat, and 4 bakery products
+- Product-specific shelf-life assumptions
+- Batch-level inventory and expiration simulation
+- First-expiring-first-out (FEFO) fulfillment
+- Four markdown policies
+- Three consumer discount response scenarios
+- Fixed random seed for reproducibility
+
+### Data Quality and Validation
+
+The generator includes automated checks for:
+
+- Product and transaction schema compatibility
+- Product identifier consistency
+- Dataset completeness
+- Sales quantity reconciliation
+- Revenue reconciliation
+
+### Data Availability
+
+The original reference datasets and generated CSV
+files are not included in this public repository.
+
+The synthetic data generator is provided to document
+our methodology, assumptions, and simulation process.
+
+Regenerating the dataset requires access to the
+original reference product and transaction files.
+
+All simulated inventory, shelf-life, pricing response,
+and business outcomes are based on modeling assumptions
+and should not be interpreted as actual retail outcomes.
+
+[View Synthetic Data Generator](./00_synthetic_data_generator.ipynb)
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hhyw5/FreshSaveAI-Team6/blob/main/00_synthetic_data_generator.ipynb)
 
 ## Data and methodology
 
