@@ -1,14 +1,31 @@
 # FreshSave AI
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Launch%20FreshSave%20AI-238636?style=for-the-badge)](YOUR_GITHUB_PAGES_URL)
 
 **Smarter inventory. Less waste.**
 
 FreshSave AI is an academic decision-support prototype for grocery store managers. It forecasts next-day recorded unit sales for perishable products and supports replenishment and end-of-day markdown decisions. The goal is to reduce food waste while balancing profitability and product availability.
 
-## Demo
+## Live Demo
 
-Open [`docs/index.html`](docs/index.html) locally in a web browser. The demo contains embedded data and a browser-side model; no Python server is required. It is a synthetic store replay, not a live point-of-sale integration, and no real orders are submitted.
+[Launch FreshSave AI](https://hhyw5.github.io/FreshSaveAI-Team6/)
 
-After enabling GitHub Pages from `main` / `/docs`, add the public demo URL here.
+Explore our interactive AI-powered grocery inventory
+management dashboard directly in your browser.
+
+### Demo Features
+
+- Daily inventory overview
+- AI-powered demand forecasting
+- Replenishment recommendations
+- End-of-day markdown recommendations
+- Risk alerts and AI guardrails
+- Human approval and override
+- Historical performance tracking
+
+The prototype uses synthetic data and a browser-side
+model. No Python server or installation is required.
+
+[View HTML Source Code](./index.html)
 
 ## Repository contents
 
