@@ -44,6 +44,13 @@ FreshSave AI uses a historically anchored synthetic
 grocery retail dataset derived from Dunnhumby
 reference transaction and product data.
 
+Dunnhumby reference data ("The Complete Journey"):
+- [https://www.dunnhumby.com/source-files](https://www.dunnhumby.com/source-files/#:~:text=Download%20%27Carbo%2DLoading%27-,The%20Complete%20Journey,-What%E2%80%99s%20inside%3F)
+
+USDA files were also referenced by the team for context on food availability and retail food sales.
+- https://www.ers.usda.gov/data-products/food-availability-per-capita-data-system/food-loss
+- https://www.ers.usda.gov/data-products/weekly-retail-food-sales
+
 The v5 generator creates a simulated grocery store
 environment while preserving historical daily
 purchase patterns.
