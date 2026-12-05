@@ -29,13 +29,13 @@ model. No Python server or installation is required.
 
 | File | Description |
 | --- | --- |
-| [00_synthetic_data_generator.ipynb](./00_synthetic_data_generator.ipynb) | Historically anchored synthetic data generation, inventory simulation, and data validation |
-| [01_random_forest_guardrails.ipynb](./01_random_forest_guardrails.ipynb) | Final Random Forest model, inventory simulation, and demand anomaly guardrails |
-| [02_pre_guardrail_stress_tests.ipynb](./02_pre_guardrail_stress_tests.ipynb) | Model robustness evaluation and failure identification before guardrails |
-| [03_post_guardrail_stress_tests.ipynb](./03_post_guardrail_stress_tests.ipynb) | Guardrail effectiveness, anomaly detection, false alarms, and detection latency |
-| [random_forest_v6.ipynb](./random_forest_v6.ipynb) | Original Random Forest development notebook (without guardrails) |
-| [index.html](./index.html) | Self-contained interactive FreshSave AI prototype |
-| [requirements.txt](./requirements.txt) | Python dependencies |
+| [00_synthetic_data_generator.ipynb](./00_synthetic_data_generator.ipynb) | Uses Dunnhumby’s historical product and sales data to simulate a year of sales and inventory for 25 perishable products |
+| [01_random_forest_guardrails.ipynb](./01_random_forest_guardrails.ipynb) | Final Random Forest model, the guardrail compares the last 3 days of purchases with the preceding 7 and flags changes of 30% or more for manager review |
+| [02_pre_guardrail_stress_tests.ipynb](./02_pre_guardrail_stress_tests.ipynb) | Tests how the model handles a purchase spike, a sustained drop, and a week of zero recorded purchases |
+| [03_post_guardrail_stress_tests.ipynb](./03_post_guardrail_stress_tests.ipynb) | Repeats the same tests to see what the guardrail catches, how quickly it flags changes, and how often it raises false alarms |
+| [random_forest_v6.ipynb](./random_forest_v6.ipynb) | Shows how we developed and evaluated the Random Forest before adding the guardrail |
+| [index.html](./index.html) | Runs the interactive forecast, replenishment, and markdown demo |
+| [requirements.txt](./requirements.txt) | Python packages needed to run the notebooks |
 | [PUBLICATION_CHECKLIST.md](./PUBLICATION_CHECKLIST.md) | Project publication and validation checklist |
 
 ## Synthetic Data Generation
