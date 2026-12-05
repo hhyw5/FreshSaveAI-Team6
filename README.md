@@ -33,7 +33,7 @@ model. No Python server or installation is required.
 | [01_random_forest_guardrails.ipynb](./01_random_forest_guardrails.ipynb) | Final Random Forest model, inventory simulation, and demand anomaly guardrails |
 | [02_pre_guardrail_stress_tests.ipynb](./02_pre_guardrail_stress_tests.ipynb) | Model robustness evaluation and failure identification before guardrails |
 | [03_post_guardrail_stress_tests.ipynb](./03_post_guardrail_stress_tests.ipynb) | Guardrail effectiveness, anomaly detection, false alarms, and detection latency |
-| [random_forest_v6.ipynb](./random_forest_v6.ipynb) | Original Random Forest development notebook |
+| [random_forest_v6.ipynb](./random_forest_v6.ipynb) | Original Random Forest development notebook (without guardrails) |
 | [index.html](./index.html) | Self-contained interactive FreshSave AI prototype |
 | [requirements.txt](./requirements.txt) | Python dependencies |
 | [PUBLICATION_CHECKLIST.md](./PUBLICATION_CHECKLIST.md) | Project publication and validation checklist |
