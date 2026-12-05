@@ -131,3 +131,6 @@ The stress notebook tests a 2.5× purchase spike, a persistent 50% purchase drop
 
 3. Open the notebooks. Their relative `inputs/` paths assume the working directory contains that folder. If the Jupyter kernel starts in `notebooks/`, change the working directory to the repo root first (e.g., `%cd ..` in a temporary cell) or use Colab and upload both synthetic CSVs when prompted.
 4. Run the main notebook, then the independent stress notebook. They produce CSV summaries and ZIP files. A fresh end-to-end run is still required.
+
+## Team 6
+Mahak Jain, Rabiya Ahmed Robele, Sarah Thomas, Gurvinder Uppal, Hailey Wu
